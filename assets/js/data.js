@@ -931,6 +931,10 @@ ubuntuServer.versions.push({
 });
 
 const windowsBuild = window.BUILDS.find(build => build.id === 'intel-i5-12400');
+ubuntuServer.versions.forEach(version => {
+  version.configuration.name = version.id === '2026-10' ? 'Proxmox VE 9.1.1' : 'Ubuntu Server';
+  version.configuration.code = version.id === '2026-10' ? 'PROXMOX–01' : 'UBUNTU–01';
+});
 const currentWindowsConfig = windowsBuild.versions[0].configuration;
 const octoberServerVersion = ubuntuServer.versions.find(version => version.id === '2026-10');
 octoberServerVersion.label = '系統與硬體更新';

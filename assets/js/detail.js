@@ -22,8 +22,9 @@ const formatVersion = version => {
   if (!version.date) return `${version.label || '目前配置'}${version.status === 'planned' ? '（預計）' : ''}`;
   const [year, month] = version.date.split('-');
   const changeLabel = version.changeLabel || version.label;
+  const systemLabel = version.configuration.name ? ` · ${version.configuration.os}` : '';
   const plannedLabel = version.status === 'planned' ? '（預計）' : '';
-  return `${year} 年 ${Number(month)} 月${changeLabel ? ` · ${changeLabel}` : ''}${plannedLabel}`;
+  return `${year} 年 ${Number(month)} 月${systemLabel}${changeLabel ? ` · ${changeLabel}` : ''}${plannedLabel}`;
 };
 
 versions.forEach(version => {
@@ -71,8 +72,10 @@ function renderVersion(version) {
     ['I/O', config.io]
   ].filter(([, value]) => value);
 
-  fill('[data-name]', build.name);
-  fill('[data-code]', build.code);
+  const name = config.name || build.name;
+  document.title = `${name} — MY BUILDS`;
+  fill('[data-name]', name);
+  fill('[data-code]', config.code || build.code);
   fill('[data-purpose]', config.purpose || build.purpose);
   q('[data-purpose]').hidden = !(config.purpose || build.purpose);
   q('#version-note').textContent = version.summary || formatVersion(version);
