@@ -12,5 +12,4 @@
 @media(min-width:641px){.home-intro{padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(40px,5vw,72px)}}
 @media(max-width:640px){.home-intro{padding-top:48px;padding-bottom:44px}}
 .version-select{justify-self:end;max-width:min(32vw,260px);height:36px;padding:0 30px 0 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:12px var(--mono)}
-.version-note{margin:10px 0 -8px;color:var(--muted);font:11px/1.5 var(--mono)}
 @media(max-width:640px){.version-select{max-width:42vw;padding-inline:8px;font-size:10px}}

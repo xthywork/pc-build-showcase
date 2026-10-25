@@ -78,7 +78,6 @@ function renderVersion(version) {
   fill('[data-code]', config.code || build.code);
   fill('[data-purpose]', config.purpose || build.purpose);
   q('[data-purpose]').hidden = !(config.purpose || build.purpose);
-  q('#version-note').textContent = version.summary || formatVersion(version);
   q('#hero-facts').innerHTML = heroFacts
     .map(([label, value]) => `<div class="hero-fact"><dt>${label}</dt><dd>${value}</dd></div>`)
     .join('');
